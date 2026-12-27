@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RB Yapı Tasarım | Çok yakında</title>
+<meta name="description" content="RB Yapı Tasarım. Her milimetrenin bir sebebi var. Web sitemiz çok yakında yayında.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--tas:#EDE9E1;--tas-soluk:#B9B4AA;--gece:#0E0F10}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--gece);color:var(--tas);font-family:Figtree,"Helvetica Neue",Arial,sans-serif;overflow:hidden}
+.sahne{position:fixed;inset:0;overflow:hidden}
+.sahne img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;filter:contrast(1.06) brightness(.92);animation:yaklas 40s ease-out forwards}
+@keyframes yaklas{from{transform:scale(1.08)}to{transform:scale(1)}}
+.sahne::after{content:"";position:absolute;inset:0;background:
+ linear-gradient(90deg,rgba(14,15,16,.90) 0%,rgba(14,15,16,.72) 34%,rgba(14,15,16,.18) 68%,rgba(14,15,16,.05) 100%),
+ linear-gradient(0deg,rgba(14,15,16,.78) 0%,rgba(14,15,16,0) 42%)}
+main{position:relative;min-height:100%;height:100dvh;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(24px,4.2vw,64px)}
+.firma{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(22px,1.9vw,30px);letter-spacing:.02em}
+.firma span{display:block;font-family:Figtree,sans-serif;font-weight:400;font-size:13px;letter-spacing:.04em;color:var(--tas-soluk);margin-top:6px}
+.orta{align-self:end;max-width:min(46rem,92vw);padding-bottom:clamp(28px,5vh,64px)}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp(44px,7.4vw,118px);line-height:.98;letter-spacing:-.012em;text-wrap:balance}
+.cizgi{width:72px;height:1px;background:var(--tas);opacity:.7;margin:clamp(22px,3.4vh,40px) 0 clamp(16px,2.4vh,26px)}
+.yakinda{font-size:clamp(16px,1.25vw,19px);line-height:1.6;max-width:34rem;color:var(--tas)}
+.yakinda strong{font-weight:500;display:block;color:#fff}
+footer{display:flex;justify-content:space-between;align-items:end;gap:24px;font-size:12.5px;color:var(--tas-soluk);line-height:1.5}
+footer a{color:inherit}
+footer p:last-child{text-align:right;max-width:26rem}
+@media (max-width:720px){
+ .sahne img{object-position:50% 30%}
+ .sahne::after{background:linear-gradient(0deg,rgba(14,15,16,.94) 0%,rgba(14,15,16,.82) 38%,rgba(14,15,16,.30) 70%,rgba(14,15,16,.40) 100%)}
+ footer{flex-direction:column;align-items:start}
+ footer p:last-child{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){.sahne img{animation:none}}
+</style>
+</head>
+<body>
+<div class="sahne" aria-hidden="true">
+  <picture>
+    <source media="(max-width:900px)" srcset="arka-plan-k.jpg">
+    <img src="arka-plan.jpg" alt="">
+  </picture>
+</div>
+<main>
+  <header class="firma">RB Yapı Tasarım<span>Mimarlık ve yapı tasarımı</span></header>
+  <section class="orta">
+    <h1>Her milimetrenin bir sebebi var.</h1>
+    <div class="cizgi"></div>
+    <p class="yakinda"><strong>Çok yakında buradayız.</strong>Web sitemiz de işlerimizle aynı özenle hazırlanıyor.</p>
+  </section>
+  <footer>
+    <p>rbyapıtasarım.com</p>
+    <p>Arka plan: Sainte-Cécile Katedrali kapısı, Albi.</p>
+  </footer>
+</main>
+</body>
+</html>
