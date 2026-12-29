@@ -67,3 +67,20 @@
   });
   uygula();
 })();
+
+// Hizmetler: satırlar sırayla açılır; üzerine gelinen ya da tıklanan satır öne geçer
+(function(){
+  var l=document.querySelector('.v1-liste'); if(!l)return;
+  var s=[].slice.call(l.children),i=0,t=null,az=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function sec(k){i=k;s.forEach(function(x,j){x.classList.toggle('acik',j===k);x.querySelector('button').setAttribute('aria-expanded',j===k)})}
+  function bas(){if(az||t)return;t=setInterval(function(){sec((i+1)%s.length)},2600)}
+  function dur(){clearInterval(t);t=null}
+  ['pointerenter','focusin'].forEach(function(o){l.addEventListener(o,dur)});
+  ['pointerleave','focusout'].forEach(function(o){l.addEventListener(o,bas)});
+  s.forEach(function(x,j){
+    x.addEventListener('pointerenter',function(){sec(j)});
+    x.querySelector('button').addEventListener('click',function(){sec(j)});
+    x.querySelector('button').addEventListener('focus',function(){sec(j)});
+  });
+  bas();
+})();
