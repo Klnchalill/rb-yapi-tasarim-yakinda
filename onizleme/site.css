@@ -214,20 +214,30 @@ h1,h2,h3{font-family:var(--baslik);font-weight:400;line-height:1.08;letter-spaci
 .v1-liste .isaret::before,.v1-liste .isaret::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:currentColor}
 .v1-liste .isaret::after{transform:rotate(90deg)}
 .v1-ic{position:relative;display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s cubic-bezier(.2,.7,.2,1)}
-.v1-ic > div{overflow:hidden;display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,4vw,72px);padding:0 clamp(20px,2.6vw,40px)}
-.v1-ic p{font-size:clamp(18px,1.45vw,21px);max-width:36rem;padding-bottom:clamp(22px,2.6vw,36px)}
-.v1-ic ul{list-style:none;padding:0 0 clamp(22px,2.6vw,36px);font-size:16px}
-.v1-ic li{padding:9px 0;border-top:1px solid var(--tas-golge)}
+.v1-ic > div{overflow:hidden;padding:0 clamp(20px,2.6vw,40px)}
+.v1-ic p{font-size:clamp(18px,1.45vw,21px);max-width:42rem;padding-bottom:clamp(22px,2.6vw,36px)}
 .v1-liste > li.acik{color:var(--metin)}
 .v1-liste > li.acik::before{transform:scaleX(1)}
 .v1-liste > li.acik button{padding-left:clamp(20px,2.6vw,40px);padding-right:clamp(20px,2.6vw,40px)}
 .v1-liste > li.acik .isaret{transform:rotate(45deg)}
 .v1-liste > li.acik .v1-ic{grid-template-rows:1fr}
 @media (max-width:900px){
-  .v-bas,.v1-ic > div{grid-template-columns:1fr}
+  .v-bas{grid-template-columns:1fr}
   .v1-liste .kisa{display:none}.v1-liste button{grid-template-columns:1fr 22px}
 }
 @media (prefers-reduced-motion:reduce){
   .v1-serit > div{animation:none}
   .v1-liste *,.v1-liste > li::before{transition:none!important}
 }
+
+/* Vizyon, misyon, ilkeler */
+.vizyon{background:var(--kirec)}
+.viz-defter{margin-top:clamp(36px,5vw,72px);border-top:1px solid var(--metin)}
+.viz-defter > div{display:grid;grid-template-columns:minmax(11rem,1fr) 2.4fr;gap:clamp(20px,4vw,72px);padding:clamp(26px,3.2vw,48px) 0;border-bottom:1px solid var(--tas-golge)}
+.viz-defter dt{font-family:var(--baslik);font-size:clamp(26px,2.5vw,40px);line-height:1.1}
+.viz-defter dd{font-size:clamp(19px,1.7vw,26px);line-height:1.45;max-width:46rem}
+.viz-ilke{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,2.6vw,40px) clamp(24px,3vw,56px);list-style:none;padding:0}
+.viz-ilke li{position:relative;padding-left:26px;font-size:clamp(17px,1.35vw,20px);line-height:1.5}
+.viz-ilke li::before{content:"";position:absolute;left:1px;top:.55em;width:8px;height:8px;border:1.5px solid var(--cini);transform:rotate(45deg)}
+@media (max-width:900px){.viz-defter > div{grid-template-columns:1fr}}
+@media (max-width:620px){.viz-ilke{grid-template-columns:1fr}}
